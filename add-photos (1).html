@@ -1,38 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Add photos to shop</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
-  a { display: block; margin: 12px 0; font-size: 18px; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Add photos to shop</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 480px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+
+    a {
+      display: block;
+      margin: 12px 0;
+      font-size: 18px;
+    }
+  </style>
 </head>
+
 <body>
-<h2>Choose your shop HTML file</h2>
-<input type="file" id="f" accept=".html,.htm">
-<p id="msg"></p>
-<div id="out"></div>
-<script>
-const msg = document.getElementById('msg'), out = document.getElementById('out');
-document.getElementById('f').onchange = async e => {
-  out.textContent = '';
-  const file = e.target.files[0];
-  if (!file) return;
-  const src = await file.text();
-  if (src.includes('src="photos.js"')) { msg.textContent = 'This file already includes photos.js.'; return; }
-  const end = src.lastIndexOf('</body>');
-  if (end < 0) { msg.textContent = 'Could not find </body>. Please choose your shop page.'; return; }
-  const html = src.slice(0, end) + '<script src="photos.js"><\/script>\n' + src.slice(end);
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-  a.download = 'index.html';
-  a.textContent = 'Download index.html';
-  out.appendChild(a);
-  msg.textContent = 'Done. Keep it in the same folder as photos.js.';
-};
-</script>
+  <h2>Choose your shop HTML file</h2>
+  <input type="file" id="f" accept=".html,.htm">
+  <p id="msg"></p>
+  <div id="out"></div>
+  <script>
+    const msg = document.getElementById('msg'), out = document.getElementById('out');
+    document.getElementById('f').onchange = async e => {
+      out.textContent = '';
+      const file = e.target.files[0];
+      if (!file) return;
+      const src = await file.text();
+      if (src.includes('src="photos.js"')) { msg.textContent = 'This file already includes photos.js.'; return; }
+      const end = src.lastIndexOf('</body>');
+      if (end < 0) { msg.textContent = 'Could not find </body>. Please choose your shop page.'; return; }
+      const html = src.slice(0, end) + '<script src="photos.js"><\/script>\n' + src.slice(end);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      a.download = 'index.html';
+      a.textContent = 'Download index.html';
+      out.appendChild(a);
+      msg.textContent = 'Done. Keep it in the same folder as photos.js.';
+    };
+  </script>
 </body>
+
 </html>
