@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Madhura's Handicraft &amp; Design</title>
+    <meta name="claude:search"
+        content="Online shop for handmade handicrafts: pots, statues, purses, candles, keychains, handbags, wall hangings, clothes, hats, holders and photo frames. Browse by category with product photo cards, add to cart, pay by UPI or cash on delivery, track orders and send custom design requests. Warm cream and gold storefront in the style of Indian marketplaces like Meesho or Flipkart.">
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --cream: #FDF5E6;
+            /* Soft warm page background */
+            --ivory: #FFFBF2;
+            /* Clean ivory for header text & chat */
+            --sand: #F3EBD8;
+            /* Soft neutral for icon/image backdrops */
+            --terracotta: #9E4734;
+            /* Primary header & link accent */
+            --terracotta-dark: #823828;
+            /* Hover/depth shade */
+            --sage: #6B7B5E;
+            /* Secondary accent (badges, progress, borders) */
+            --sage-tint: #E8EDE3;
+            /* Soft sage for chat bubbles */
+            --gold: #C49A2C;
+            /* Primary CTA buttons */
+            --gold-dark: #B08722;
+            /* Button hover state */
+            --footer-green: #0b3a05;
+            /* Rich espresso text & footer */
+            --nav-red: #c01111;
+            /* Prices & alert notes */
+            color-scheme: light;
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Poppins, system-ui, sans-serif;
+            background: var(--cream);
+            color: var(--brown);
+            line-height: 1.5;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            background: var(--terracotta);
+            z-index: 10;
+        }
+
+        header {
+            background: var(--terracotta);
+            border-bottom: 3px solid var(--sage);
+            padding: 10px 12px;
+            position: sticky;
+            top: env(safe-area-inset-top, 0px);
+            z-index: 5;
+        }
+
+        .brand {
+            font-family: 'Pinyon Script', cursive;
+            font-weight: 400;
+            color: var(--ivory);
+            font-size: 30px;
+            margin: 0;
+            text-align: center;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 6px;
+        }
+
+        .lnk {
+            color: var(--ivory);
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .lnk:hover {
+            color: var(--sand);
+        }
+
+        .alink {
+            color: var(--terracotta);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        input,
+        select,
+        textarea {
+            font: inherit;
+            padding: 8px 10px;
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            max-width: 100%;
+            background: #fff;
+            color: var(--brown);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 70px;
+        }
+
+        .full {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .btn {
+            background: var(--gold);
+            color: #fff;
+            border: 0;
+            padding: 9px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background: var(--gold-dark);
+        }
+
+        .btn.sm {
+            padding: 5px 10px;
+            font-size: 13px;
+        }
+
+        .btn:disabled {
+            background: #ccc;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--sage);
+            outline-offset: 2px;
+        }
+
+        .tab {
+            background: none;
+            border: 0;
+            border-bottom: 3px solid transparent;
+            padding: 6px 8px;
+            cursor: pointer;
+            font: inherit;
+            color: var(--brown);
+        }
+
+        .tab.on {
+            border-color: var(--terracotta);
+            font-weight: 700;
+        }
+
+        .page {
+            display: none;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .page.on {
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        h2 {
+            font-family: 'Pinyon Script', cursive;
+            font-weight: 400;
+            font-size: 38px;
+            margin: 8px 0;
+            color: var(--brown);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(62, 36, 18, 0.08);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .tile {
+            cursor: pointer;
+        }
+
+        .ic {
+            font-size: 44px;
+            background: var(--sand);
+            border-radius: 10px;
+            padding: 12px 0;
+            margin-bottom: 6px;
+        }
+
+        .price {
+            color: var(--nav-red);
+            font-weight: 700;
+            margin: 4px 0;
+        }
+
+        .tag,
+        .note {
+            font-size: 13px;
+        }
+
+        .note {
+            color: var(--nav-red);
+        }
+
+        .hero {
+            background: #fff;
+            border-top: 4px solid var(--sage);
+            border-radius: 14px;
+            padding: 26px 16px;
+            text-align: center;
+            margin-bottom: 14px;
+            box-shadow: 0 2px 10px rgba(62, 36, 18, 0.06);
+        }
+
+        .box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 14px;
+            margin: 10px 0;
+            box-shadow: 0 2px 8px rgba(62, 36, 18, 0.06);
+        }
+
+        .chat {
+            height: 160px;
+            overflow: auto;
+            background: var(--ivory);
+            border: 1px solid var(--gold);
+            border-radius: 10px;
+            padding: 8px;
+        }
+
+        .msg {
+            display: block;
+            width: fit-content;
+            max-width: 90%;
+            background: var(--sage-tint);
+            color: var(--brown);
+            border-radius: 10px;
+            padding: 6px 10px;
+            margin: 4px 0;
+        }
+
+        .bar {
+            height: 8px;
+            background: #EAE2D3;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .bar div {
+            height: 100%;
+            background: var(--sage);
+        }
+
+        .steps {
+            list-style: none;
+            padding: 0;
+            margin: 8px 0;
+        }
+
+        .steps li {
+            padding: 6px 0 6px 22px;
+            position: relative;
+            opacity: .45;
+        }
+
+        .steps li.done {
+            opacity: 1;
+        }
+
+        .steps li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+        }
+
+        .steps li.done::before {
+            background: var(--sage);
+        }
+
+        .strip {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            font-size: 40px;
+            padding: 6px 2px;
+        }
+
+        .spin {
+            display: inline-block;
+            font-size: 90px;
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotateY(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .spin {
+                animation: none;
+            }
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(62, 36, 18, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9;
+        }
+
+        .modal>div {
+            background: var(--cream);
+            padding: 20px;
+            border-radius: 14px;
+            text-align: center;
+            max-width: 320px;
+        }
+
+        #toast {
+            display: none;
+            position: fixed;
+            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--brown);
+            color: var(--ivory);
+            padding: 10px 16px;
+            border-radius: 8px;
+            z-index: 10;
+            max-width: 90%;
+        }
+
+        footer {
+            background: var(--footer-green);
+            color: var(--cream);
+            border-top: 4px solid var(--sage);
+            padding: 16px;
+            text-align: center;
+            font-size: 14px;
+            margin-top: 24px;
+        }
+
+        footer .lnk {
+            color: var(--cream);
+        }
+
+        /* product photos */
+        .pwrap {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            background: var(--sand);
+        }
+
+        .pimg {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            transition: transform .3s;
+        }
+
+        .card:hover .pimg {
+            transform: scale(1.06);
+        }
+
+        .badge {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            background: var(--sage);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 12px;
+        }
+
+        .pname {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            min-height: 2.8em;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .thumb {
+            width: 64px;
+            height: 64px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex: none;
+            background: var(--sand);
+        }
+
+        .strip img {
+            width: 96px;
+            height: 96px;
+            object-fit: cover;
+            border-radius: 10px;
+            flex: none;
+            background: var(--sand);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .pimg {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1 class="brand">Madhura's Handicraft &amp; Design</h1>
+        <div class="row">
+            <input id="q" placeholder="Search products" aria-label="Search products"
+                onkeydown="if(event.key==='Enter')searchAll(this.value)">
+            <span class="lnk" onclick="go('cart')">Cart (<span id="cc">0</span>)</span>
+            <span class="lnk" id="acct" onclick="accountClick()">Sign In</span>
+            <span class="lnk hidden" id="adm" onclick="go('admin')">Placed Orders</span>
+        </div>
+        <nav class="row">
+            <span class="lnk" onclick="go('about')">About Us</span>
+            <span class="lnk" onclick="go('home')">Home</span>
+            <span class="lnk" onclick="go('cats')">Categories</span>
+            <span class="lnk" onclick="go('custom')">Custom</span>
+            <span class="lnk" onclick="go('creative')">Creativity</span>
+            <span class="lnk" onclick="go('history')">Shop History</span>
+            <span class="lnk" onclick="go('help')">Help Us</span>
+        </nav>
+    </header>
+
+    <!-- WELCOME -->
+    <section class="page" id="p-welcome">
+        <div class="hero">
+            <h2 style="font-size:50px;margin:8px 0">Madhura's Handicraft &amp; Design</h2>
+            <p><b>Every piece is handmade. Every piece has a story.</b></p>
+            <button class="btn" onclick="go('home')">Click Here to Explore</button>
+        </div>
+        <div class="box" style="max-width:360px;margin:auto">
+            <h3 style="margin-top:0">Sign In</h3>
+            <input id="w-email" class="full" placeholder="Email or username">
+            <input id="w-pass" class="full" type="password" placeholder="Password">
+            <button class="btn" onclick="login('w-email','w-pass')">Login</button>
+            <p class="tag"><span class="alink" onclick="go('auth','fp')">Forgot password?</span> · <span class="alink"
+                    onclick="go('auth','up')">Create new account</span></p>
+        </div>
+        <p style="text-align:center"><span class="alink" onclick="go('adminlogin')">Admin Login</span></p>
+    </section>
+
+    <!-- HOME -->
+    <section class="page" id="p-home">
+        <div class="hero">
+            <p>Festive Sale</p>
+            <h2>Up to 20% off candles and keychains</h2>
+            <p>Limited-time offer. Replace this sample text with your own.</p>
+            <button class="btn" onclick="go('cats')">Shop Now</button>
+        </div>
+        <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+            <div class="card"><b>Free delivery</b>
+                <p>On orders above ₹1,500</p>
+            </div>
+            <div class="card"><b>Buy 2 keychains</b>
+                <p>Get 10% off your order</p>
+            </div>
+            <div class="card"><b>Custom orders</b>
+                <p>Share your design and we will make it</p>
+            </div>
+        </div>
+        <h3>Why handmade with us</h3>
+        <div class="grid">
+            <div class="card">
+                <div class="ic">🖐️</div><b>100% handmade</b>
+                <p>Every piece is shaped by hand.</p>
+            </div>
+            <div class="card">
+                <div class="ic">🎨</div><b>Custom orders</b>
+                <p>Your design, made to order.</p>
+            </div>
+            <div class="card">
+                <div class="ic">🔒</div><b>Secure payment</b>
+                <p>UPI, QR and cash on delivery.</p>
+            </div>
+            <div class="card">
+                <div class="ic">🔁</div><b>Easy returns</b>
+                <p>Contact us within 7 days.</p>
+            </div>
+        </div>
+        <h3>Featured products</h3>
+        <div class="grid" id="featured"></div>
+        <h3>From our workshop</h3>
+        <div class="strip" id="strip"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="page" id="p-about">
+        <h2>About Us</h2>
+        <div class="box">
+            <p>Madhura's Handicraft &amp; Design makes small batches of handmade pots, candles, keychains, bags and
+                frames. Each piece is planned, shaped and finished by hand, so no two are exactly alike.</p>
+        </div>
+        <h3>How we make each product</h3>
+        <div class="grid">
+            <div class="card">
+                <div class="ic">✏️</div><b>Design idea</b>
+                <p>We sketch the shape, size and colours first.</p>
+            </div>
+            <div class="card">
+                <div class="ic">🧱</div><b>Material selection</b>
+                <p>We pick clay, wax, resin, cloth or wood for each item.</p>
+            </div>
+            <div class="card">
+                <div class="ic">🤲</div><b>Handcrafting</b>
+                <p>Each piece is moulded, painted, stitched or carved by hand.</p>
+            </div>
+            <div class="card">
+                <div class="ic">✨</div><b>Finishing and quality check</b>
+                <p>We polish, trim and inspect every piece.</p>
+            </div>
+            <div class="card">
+                <div class="ic">📦</div><b>Packing and delivery</b>
+                <p>Items are wrapped carefully and sent with tracking.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="page" id="p-cats">
+        <h2>Categories</h2>
+        <div class="grid" id="tiles"></div>
+        <div id="cat-view" class="hidden">
+            <span class="alink" onclick="catSel='';$('#f-q').value='';renderCats()">Back to all categories</span>
+            <h3 id="cat-title"></h3>
+            <div class="row">
+                <select id="f-type" onchange="renderCats()">
+                    <option value="all">All products</option>
+                    <option value="r">Real-life</option>
+                    <option value="3">Virtual 3D</option>
+                </select>
+                <select id="f-sort" onchange="renderCats()">
+                    <option value="">Featured</option>
+                    <option value="asc">Price: low to high</option>
+                    <option value="desc">Price: high to low</option>
+                </select>
+                <input id="f-q" placeholder="Search in this category" oninput="renderCats()">
+            </div>
+            <div class="grid" id="cat-list" style="margin-top:12px"></div>
+        </div>
+    </section>
+
+    <!-- CUSTOM -->
+    <section class="page" id="p-custom">
+        <h2>Custom Made</h2>
+        <p>Describe your idea, add a reference image, then choose the materials.</p>
+        <div class="box">
+            <b>Describe your design</b>
+            <div class="chat" id="c1"></div>
+            <div class="row"><input id="c1in" style="flex:1" placeholder="Type your design idea"><button class="btn"
+                    onclick="chatAdd('c1','c1in')">Send</button></div>
+            <p class="tag">Upload a reference image (JPG or PNG): <input type="file" id="cimg"
+                    accept="image/jpeg,image/png"></p>
+        </div>
+        <div class="box">
+            <b>Choose the materials</b>
+            <div class="chat" id="c2"></div>
+            <div class="row"><input id="c2in" style="flex:1" placeholder="e.g. wood, resin, clay"><button class="btn"
+                    onclick="chatAdd('c2','c2in')">Send</button></div>
+        </div>
+        <div class="box">
+            <input id="cust-addr" class="full" placeholder="Shop or delivery address (for real-life items)">
+            <button class="btn" onclick="sendCustom()">Send Custom Request</button>
+            <p id="cmsg" class="note"></p>
+        </div>
+    </section>
+
+    <!-- CREATIVITY -->
+    <section class="page" id="p-creative">
+        <h2>Show Your Creativity</h2>
+        <div class="grid" id="gal"></div>
+        <div class="box" style="margin-top:14px">
+            <h3 style="margin-top:0">Share your creation</h3>
+            <input id="cr-t" class="full" placeholder="Title">
+            <textarea id="cr-d" placeholder="Description"></textarea>
+            <select id="cr-k" style="margin:8px 0">
+                <option value="Real-life">Real-life product</option>
+                <option value="Virtual 3D">Virtual 3D product</option>
+            </select><br>
+            <input type="file" id="cr-f" accept="image/*"><br><br>
+            <button class="btn" onclick="shareCreation()">Share</button>
+            <p id="crmsg" class="note"></p>
+        </div>
+    </section>
+
+    <!-- CART -->
+    <section class="page" id="p-cart">
+        <h2>Your Cart</h2>
+        <div id="cart-list"></div>
+        <div class="box"><b>Total: <span id="cart-total"></span></b><br><br><button class="btn"
+                onclick="toCheckout()">Proceed to Checkout</button></div>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section class="page" id="p-checkout">
+        <h2>Checkout</h2>
+        <div class="box">
+            <input id="ck-name" class="full" placeholder="Full name">
+            <input id="ck-phone" class="full" placeholder="Phone number">
+            <input id="ck-email" class="full" placeholder="Email">
+            <textarea id="ck-addr" placeholder="Shop or delivery address (required for real-life items)"></textarea>
+        </div>
+        <div class="box">
+            <b>Payment</b>
+            <select id="ck-pay" onchange="payChange()" style="width:100%;margin-top:6px">
+                <option value="upi">UPI</option>
+                <option value="bhim">BHIM UPI</option>
+                <option value="gpay">Google Pay</option>
+                <option value="phonepe">PhonePe</option>
+                <option value="paytm">Paytm</option>
+                <option value="qr">QR code</option>
+                <option value="cod" id="cod">Cash on delivery</option>
+            </select>
+            <p id="pay-info" class="tag"></p>
+            <p id="cod-note" class="note"></p>
+            <div id="qr" class="hidden"
+                style="border:2px dashed var(--gold);border-radius:10px;padding:30px;text-align:center">QR code area
+                (demo)</div>
+        </div>
+        <div class="box">
+            <div id="ck-sum"></div>
+            <p class="note">Demo: payment not processed.</p>
+            <button class="btn" onclick="placeOrder()">Place Order</button>
+        </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="page" id="p-history">
+        <h2>Shop History</h2>
+        <div id="hist"></div>
+    </section>
+
+    <!-- TRACK -->
+    <section class="page" id="p-track">
+        <h2>Track Your Order</h2>
+        <div class="row"><input id="t-id" placeholder="Order ID"><button class="btn"
+                onclick="track($('#t-id').value)">Track</button></div>
+        <div id="t-out"></div>
+    </section>
+
+    <!-- HELP -->
+    <section class="page" id="p-help">
+        <h2>Help Us</h2>
+        <div class="box">
+            <p>Call us: <b id="ph"></b></p>
+            <p>Email: <a id="mail" href="#"></a></p>
+        </div>
+        <div class="box">
+            <input id="h-name" class="full" placeholder="Your name">
+            <input id="h-order" class="full" placeholder="Order ID (if any)">
+            <select id="h-type" class="full">
+                <option>Product damaged</option>
+                <option>Wrong item</option>
+                <option>Delivery delay</option>
+                <option>Other</option>
+            </select>
+            <textarea id="h-msg" placeholder="Describe the problem"></textarea>
+            <p class="tag">Attach a photo in your email app after it opens.</p>
+            <button class="btn" onclick="sendHelp()">Send</button>
+            <p id="hmsg" class="note"></p>
+        </div>
+    </section>
+
+    <!-- AUTH -->
+    <section class="page" id="p-auth">
+        <div class="box" style="max-width:380px;margin:auto">
+            <div class="row">
+                <button class="tab" id="tab-in" onclick="authTab('in')">Sign In</button>
+                <button class="tab" id="tab-up" onclick="authTab('up')">Create Account</button>
+                <button class="tab" id="tab-fp" onclick="authTab('fp')">Forgot Password</button>
+            </div>
+            <div id="f-in">
+                <input id="l-email" class="full" placeholder="Email or username">
+                <input id="l-pass" class="full" type="password" placeholder="Password">
+                <button class="btn" onclick="login('l-email','l-pass')">Login</button>
+            </div>
+            <div id="f-up" class="hidden">
+                <input id="s-name" class="full" placeholder="Full name">
+                <input id="s-email" class="full" placeholder="Email">
+                <input id="s-phone" class="full" placeholder="Phone number">
+                <input id="s-pass" class="full" type="password" placeholder="Password (6+ characters)">
+                <input id="s-pass2" class="full" type="password" placeholder="Confirm password">
+                <button class="btn" onclick="signup()">Create Account</button>
+            </div>
+            <div id="f-fp" class="hidden">
+                <input id="fp-email" class="full" placeholder="Your email">
+                <button class="btn" onclick="resetPw()">Send Reset Link</button>
+                <p id="fpmsg" class="note"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMIN LOGIN -->
+    <section class="page" id="p-adminlogin">
+        <div class="box" style="max-width:380px;margin:auto">
+            <h3 style="margin-top:0">Admin Login</h3>
+            <input id="a-email" class="full" placeholder="Admin Gmail">
+            <input id="a-pass" class="full" type="password" placeholder="Admin password">
+            <button class="btn" onclick="adminLogin()">Login</button>
+            <p id="amsg" class="note"></p>
+        </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section class="page" id="p-admin">
+        <h2>Placed Orders</h2>
+        <div class="row">
+            <button class="tab on" id="at-reg" onclick="adminTab('regular')">Regular Orders</button>
+            <button class="tab" id="at-custom" onclick="adminTab('custom')">Custom-Made Orders</button>
+        </div>
+        <div id="adm-list"></div>
+    </section>
+
+    <footer>
+        <div class="row">
+            <span class="lnk" onclick="go('home')">Home</span>
+            <span class="lnk" onclick="go('cats')">Categories</span>
+            <span class="lnk" onclick="go('custom')">Custom</span>
+            <span class="lnk" onclick="go('help')">Help Us</span>
+        </div>
+        <p>Phone: <span id="fphone"></span> · Email: <span id="fmail"></span></p>
+        <p>Instagram · Facebook · YouTube (add your links)</p>
+        <p>© 2026 Madhura's Handicraft &amp; Design</p>
+    </footer>
+
+    <div id="toast" role="status"></div>
+    <div class="modal hidden" id="modal" onclick="this.classList.add('hidden')">
+        <div>
+            <div class="spin" id="m-icon"></div>
+            <p id="m-text"></p><button class="btn">Close</button>
+        </div>
+    </div>
+
+    <script>
+
+        const $ = s => document.querySelector(s);
+
+        /* ---------- EDIT THESE ---------- */
+        const CFG = {
+            admin: { email: "madhuras.admin@gmail.com", pass: "Madhura@Admin2026" },
+            help: "yourshop@gmail.com",
+            phones: ["+91 XXXXX XXXXX", "+91 XXXXX XXXXX"],
+            upi: "yourname@upi",
+            codMax: 1000
+        };
+
+        const CATS = [["pots", "Pots", "🪴"], ["statues", "Statues", "🗿"], ["purses", "Purses", "👛"], ["crates", "Small Crates", "📦"], ["keychains", "Keychains", "🔑"], ["candles", "Candles", "🕯️"], ["handbags", "Handbags", "👜"], ["wall", "Wall Hanging Crafts", "🧶"], ["clothes", "Clothes", "👗"], ["hats", "Hats", "👒"], ["holders", "Holders", "✏️"], ["frames", "Wall Frames", "🖼️"]];
+        const STEPS = ["Order Placed", "Packed", "Shipped", "Out for Delivery", "Delivered"];
+        const PAY = { upi: "UPI", bhim: "BHIM UPI", gpay: "Google Pay", phonepe: "PhonePe", paytm: "Paytm", qr: "QR code", cod: "Cash on delivery" };
+
+        /* ---------- 11,040 real-life products (920 per category) ---------- */
+        const IMG_DIR = 'images/';
+        const IMG_EXT = '.jpg';
+        const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        const TINT = { pots: '#f3d9c4', statues: '#e6dccb', purses: '#f4d6dc', crates: '#e9d9b8', keychains: '#d9e8ef', candles: '#f8e7b9', handbags: '#e9d3ea', wall: '#d6e8d4', clothes: '#f1d9e6', hats: '#f5e2c0', holders: '#dde4ef', frames: '#e8dccd' };
+
+        function realProductImg(cat, idx, name) {
+            const num = String(idx + 1).padStart(4, '0');
+            return `${IMG_DIR}${cat}/${num}-${slug(name).slice(0, 36)}${IMG_EXT}`;
+        }
+
+        function imgFail(el) {
+            el.onerror = null;
+            el.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="' + (TINT[el.dataset.c] || '#fbe9c6') + '"/><path d="M80 60h40l-6 20c14 8 22 22 22 40 0 22-16 40-36 40s-36-18-36-40c0-18 8-32 22-40z" fill="#C9A23F" opacity=".5"/><text x="100" y="184" font-size="12" text-anchor="middle" fill="#5A2E12" font-family="sans-serif">Photo coming soon</text></svg>');
+        }
+        function thumb(p, cls = 'pimg') {
+            return `<img class="${cls}" src="${esc(p.img)}" alt="${esc(p.name)}" data-c="${p.cat}" loading="lazy" onerror="imgFail(this)">`;
+        }
+
+        const BASE_26 = [
+            ["Clay Planter Pot", "pots", 399, "r"], ["Terracotta Vase", "pots", 299, "r"], ["Resin Keychain", "keychains", 359, "r"],
+            ["Wooden Elephant Statue", "statues", 500, "r"], ["Small Wooden Crate", "crates", 400, "r"], ["Stone Buddha Statue", "statues", 3999, "r"],
+            ["Scented Candle Set", "candles", 399, "r"], ["Wooden Photo Frame", "frames", 399, "r"], ["Embroidered Purse", "purses", 359, "r"],
+            ["Mini Coin Purse", "purses", 199, "r"], ["Woven Basket Crate", "crates", 350, "r"], ["Rose Candle", "candles", 299, "r"],
+            ["Handbag Tote", "handbags", 999, "r"], ["Crossbody Handbag", "handbags", 799, "r"], ["Macrame Wall Hanging", "wall", 450, "r"],
+            ["Mirror Wall Hanging", "wall", 599, "r"], ["Hand-Embroidered Kurta", "clothes", 1299, "r"], ["Crochet Top", "clothes", 699, "r"],
+            ["Crochet Sun Hat", "hats", 350, "r"], ["Knit Beanie", "hats", 250, "r"], ["Pen Holder", "holders", 199, "r"],
+            ["Phone Stand Holder", "holders", 249, "r"], ["Bamboo Wall Frame", "frames", 399, "r"],
+            ["3D Keychain Model", "keychains", 99, "3"], ["3D Candle Model", "candles", 79, "3"], ["3D Desk Organizer", "holders", 149, "3"]
+        ];
+
+        const CRAFT_BASES = {
+            pots: ["Terracotta Planter", "Ceramic Herb Pot", "Hand-Painted Succulent Pot", "Macrame Hanging Pot", "Blue Pottery Vase", "Jute Planter Pot", "Brass Desk Planter", "Mini Bonsai Bowl"],
+            statues: ["Wooden Ganesha Idol", "Brass Nandi Figurine", "Terracotta Owl Statue", "Dokra Art Deer", "Marble Dust Buddha", "Carved Peacock Showpiece", "Wooden Horse Figurine", "Hand-Carved Monk Idol"],
+            purses: ["Embroidered Sling Purse", "Beaded Clutch Purse", "Mirror Work Potli", "Jute Zip Pouch", "Kantha Stitch Coin Purse", "Banjara Wallet", "Velvet Festive Potli", "Handloom Card Pouch"],
+            crates: ["Pinewood Gift Crate", "Bamboo Storage Crate", "Seagrass Basket Crate", "Rope-Handle Wooden Crate", "Spiced Tea Box Crate", "Jewellery Organizer Crate", "Slatted Herb Crate", "Painted Keepsake Crate"],
+            keychains: ["Macrame Leaf Keychain", "Carved Wood Keychain", "Resin Floral Keychain", "Crochet Bear Keychain", "Tassel Boho Keychain", "Leather Loop Keychain", "Terracotta Charm Keychain", "Beaded Tassel Keychain"],
+            candles: ["Soy Wax Jar Candle", "Floating Lotus Candle", "Pillar Wax Candle", "Lavender Aroma Candle", "Coconut Shell Candle", "Rose Pillar Candle", "Cinnamon Jar Candle", "Beeswax Votive Candle"],
+            handbags: ["Jute Market Tote", "Macrame Shoulder Bag", "Patchwork Sling Bag", "Crochet Tote Bag", "Block Print Shopper", "Woven Cane Handbag", "Canvas Craft Tote", "Embroidered Crossbody Bag"],
+            wall: ["Macrame Wall Tapestry", "Warli Art Wall Plate", "Bamboo Wind Chime", "Mandala Wall Hanging", "Woven Basket Wall Set", "Dream Catcher Decor", "Terracotta Wall Mask", "Mirror Craft Hanging"],
+            clothes: ["Block Print Dupatta", "Kantha Stitch Scarf", "Handloom Cotton Stole", "Hand-Painted Scarf", "Embroidered Jacket", "Tie-Dye Cotton Shawl", "Khadi Wrap Stole", "Crochet Shrug"],
+            hats: ["Woven Straw Sun Hat", "Crochet Bucket Hat", "Knit Winter Beanie", "Embroidered Topi", "Raffia Beach Hat", "Cotton Sun Cap", "Woolen Earflap Cap", "Hand-Knit Beret"],
+            holders: ["Wooden Pen Stand", "Jute Desk Caddy", "Terracotta Incense Stand", "Wall Key Holder", "Bamboo Remote Holder", "Brass Diya Holder", "Cane Tissue Holder", "Clay Spoon Rest"],
+            frames: ["Carved Wood Photo Frame", "Warli Painted Frame", "Seashell Beach Frame", "Bamboo Table Frame", "Hand-Painted Mini Frame", "Collage Craft Frame", "Beaded Border Frame", "Rustic Bark Frame"]
+        };
+
+        const STYLES = ["Hand-Painted", "Block Print", "Boho", "Rustic", "Festive", "Artisan", "Heritage", "Minimal"];
+        const PER_CAT = 920;
+
+        const P = BASE_26.map(([name, cat, price, t, customImg], id) => ({
+            id, name, cat, price, real: t === 'r',
+            icon: CATS.find(c => c[0] === cat)[2],
+            img: customImg || realProductImg(cat, id, name)
+        }));
+
+        CATS.forEach(([cat, , icon]) => {
+            const items = CRAFT_BASES[cat];
+            for (let i = 0; i < PER_CAT; i++) {
+                const base = items[i % items.length];
+                const style = STYLES[Math.floor(i / items.length) % STYLES.length];
+                const variant = Math.floor(i / (items.length * STYLES.length)) + 1;
+                const name = `${style} ${base} #${variant}`;
+                const price = 129 + ((i * 37 + cat.length * 19) % 1471);
+                const id = P.length;
+                P.push({ id, name, cat, price, real: true, icon, img: realProductImg(cat, i, name) });
+            }
+        });
+
+        /* ---------- storage ---------- */
+        const mem = {};
+        const store = {
+            get(k, d) { let v = mem[k]; try { const s = localStorage.getItem(k); if (s !== null) v = JSON.parse(s) } catch (e) { } return v === undefined ? d : v },
+            set(k, v) { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } }
+        };
+        let users = store.get('mh_users', {}), orders = store.get('mh_orders', []), cart = store.get('mh_cart', []),
+            user = store.get('mh_session', null), creative = store.get('mh_creative', null), after = null, catSel = '', admTab = 'regular';
+        cart = Array.isArray(cart) ? cart.filter(c => P.some(p => p.id === c.id && c.qty > 0)) : [];
+        if (!creative) creative = [
+            { t: 'Hand-painted Candle Jar', d: 'Painted by a customer', k: 'Real-life', i: '🕯️', l: 12, img: '' },
+            { t: 'Lamp Model', d: 'A virtual lamp design', k: 'Virtual 3D', i: '💡', l: 8, img: '' }];
+        const chats = { c1: [], c2: [] };
+
+        function save() { store.set('mh_users', users); store.set('mh_orders', orders); store.set('mh_cart', cart); store.set('mh_session', user); store.set('mh_creative', creative) }
+
+        /* ---------- helpers ---------- */
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        const rupee = n => '₹' + Number(n).toLocaleString('en-IN');
+        const isAdmin = () => !!user && user.role === 'admin';
+        const prod = id => P.find(x => x.id === id) || P[0];
+        const cartTotal = () => cart.reduce((s, c) => s + prod(c.id).price * c.qty, 0);
+        const hasReal = () => cart.some(c => prod(c.id).real);
+        function toast(t) { const e = $('#toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => e.style.display = 'none', 2400) }
+
+        /* ---------- routing ---------- */
+        function go(p, tab) {
+            if (p === 'admin' && !isAdmin()) p = 'adminlogin';
+            if ((p === 'history' || p === 'checkout') && !user) { after = p; p = 'auth'; tab = 'in' }
+            if (p === 'checkout' && !cart.length) { toast('Your cart is empty'); p = 'cart' }
+            document.querySelectorAll('.page').forEach(e => e.classList.toggle('on', e.id === 'p-' + p));
+            if (p === 'auth') authTab(tab || 'in');
+            ({ home: renderHome, cats: renderCats, cart: renderCart, checkout: renderCheckout, history: renderHistory, admin: renderAdmin, creative: renderGallery })[p]?.();
+            renderHeader();
+            scrollTo(0, 0);
+        }
+        function renderHeader() {
+            $('#cc').textContent = cart.reduce((s, c) => s + c.qty, 0);
+            $('#acct').textContent = user ? 'Hi, ' + user.name + ' · Log out' : 'Sign In';
+            $('#adm').classList.toggle('hidden', !isAdmin());
+        }
+        function accountClick() {
+            if (!user) return go('auth');
+            user = null; save(); go('welcome'); toast('Logged out');
+        }
+        function searchAll(v) { catSel = ''; $('#f-q').value = v; go('cats') }
+
+        /* ---------- products ---------- */
+        function pcard(p) {
+            return `<div class="card"><div class="pwrap">${thumb(p)}<span class="badge">${p.real ? 'Handmade' : '3D'}</span></div><div class="pname">${esc(p.name)}</div><div class="tag">${p.real ? 'Real-life product' : 'Virtual 3D product'}</div><div class="price">${rupee(p.price)}</div>${p.real ? '' : `<button class="btn sm" onclick="view3d(${p.id})">View in 3D</button> `}<button class="btn sm" onclick="addCart(${p.id})">Add to Cart</button></div>`;
+        }
+        function renderHome() {
+            $('#featured').innerHTML = P.slice(0, 8).map(pcard).join('');
+            $('#strip').innerHTML = P.filter((_, i) => i % 4 === 0).slice(0, 40).map(p => thumb(p, '')).join('');
+        }
+        function renderCats() {
+            const q = $('#f-q').value.trim().toLowerCase(), t = $('#f-type').value, s = $('#f-sort').value;
+            const browsing = !!(catSel || q);
+            $('#tiles').classList.toggle('hidden', browsing);
+            $('#cat-view').classList.toggle('hidden', !browsing);
+            if (!browsing) {
+                $('#tiles').innerHTML = CATS.map(([k, n]) => `<div class="card tile" tabindex="0" role="button" onclick="openCat('${k}')"><div class="pwrap">${thumb(P.find(p => p.cat === k))}</div><b>${n}</b></div>`).join('');
+                return;
+            }
+            let L = P.filter(p => (!catSel || p.cat === catSel) && (t === 'all' || (t === 'r') === p.real) && p.name.toLowerCase().includes(q));
+            if (s) L.sort((a, b) => s === 'asc' ? a.price - b.price : b.price - a.price);
+            $('#cat-title').textContent = catSel ? `${CATS.find(c => c[0] === catSel)[1]} (${L.length} items)` : `Search results (${L.length} items)`;
+            $('#cat-list').innerHTML = L.slice(0, 120).map(pcard).join('') || '<p>No products match. Try another search.</p>';
+        }
+        function openCat(k) { catSel = k; $('#f-q').value = ''; renderCats() }
+
+        /* ---------- cart & checkout ---------- */
+        function addCart(id) {
+            const c = cart.find(x => x.id === id);
+            if (c) c.qty++; else cart.push({ id, qty: 1 });
+            save(); renderHeader(); toast(prod(id).name + ' added to cart');
+        }
+        function changeQty(id, d) {
+            const c = cart.find(x => x.id === id); if (!c) return;
+            c.qty += d; cart = cart.filter(x => x.qty > 0); save(); renderCart(); renderHeader();
+        }
+        function removeItem(id) { cart = cart.filter(x => x.id !== id); save(); renderCart(); renderHeader() }
+        function renderCart() {
+            $('#cart-list').innerHTML = cart.length ? cart.map(c => { const p = prod(c.id); return `<div class="box" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${thumb(p, 'thumb')}<div style="flex:1"><b>${esc(p.name)}</b><div class="price">${rupee(p.price)}</div></div><button class="btn sm" onclick="changeQty(${p.id},-1)">−</button> ${c.qty} <button class="btn sm" onclick="changeQty(${p.id},1)">+</button> <span class="alink" onclick="removeItem(${p.id})">Remove</span></div>` }).join('') : '<p>Your cart is empty. Browse the categories to add items.</p>';
+            $('#cart-total').textContent = rupee(cartTotal());
+        }
+        function toCheckout() { if (!cart.length) return toast('Add items to your cart first'); go('checkout') }
+        function renderCheckout() {
+            if (user) ['name', 'phone', 'email'].forEach(f => { const el = $('#ck-' + f); if (!el.value) el.value = user[f] || '' });
+            const t = cartTotal();
+            $('#ck-sum').innerHTML = cart.map(c => `${prod(c.id).icon} ${esc(prod(c.id).name)} × ${c.qty} = ${rupee(prod(c.id).price * c.qty)}`).join('<br>') + `<hr><b>Total: ${rupee(t)}</b>`;
+            const over = t > CFG.codMax;
+            $('#cod').disabled = over;
+            $('#cod-note').textContent = over ? 'Cash on delivery is available up to ₹1,000 only.' : '';
+            if (over && $('#ck-pay').value === 'cod') $('#ck-pay').value = 'upi';
+            payChange();
+        }
+        function payChange() {
+            const v = $('#ck-pay').value;
+            $('#qr').classList.toggle('hidden', v !== 'qr');
+            $('#pay-info').textContent = v === 'cod' ? 'Pay the delivery agent in cash.' : v === 'qr' ? 'Scan the QR code in any UPI app (demo).' : 'Pay to UPI ID: ' + CFG.upi + ' (demo)';
+        }
+        function placeOrder() {
+            const name = $('#ck-name').value.trim(), phone = $('#ck-phone').value.trim(), email = $('#ck-email').value.trim(), addr = $('#ck-addr').value.trim(), pay = $('#ck-pay').value;
+            if (!name) return toast('Enter your full name');
+            if (!/^[+\d\s-]{10,15}$/.test(phone)) return toast('Enter a valid phone number');
+            if (!/^\S+@\S+\.\S+$/.test(email)) return toast('Enter a valid email');
+            if (hasReal() && !addr) return toast('Enter an address for real-life items');
+            if (pay === 'cod' && cartTotal() > CFG.codMax) return toast('Cash on delivery is available up to ₹1,000 only');
+            const o = {
+                id: 'MH' + Date.now().toString().slice(-8), type: 'regular', owner: user.email, name, phone, email,
+                address: addr || 'Virtual items only (no delivery)',
+                items: cart.map(c => ({ n: prod(c.id).name, q: c.qty, p: prod(c.id).price, i: prod(c.id).icon })),
+                total: cartTotal(), pay: PAY[pay], status: 0, dates: { 0: new Date().toLocaleString('en-IN') }
+            };
+            orders.unshift(o); cart = []; save(); renderHeader();
+            go('track');
+            $('#t-id').value = o.id;
+            track(o.id, 'Order placed! Demo only: nothing was charged.');
+        }
+
+        /* ---------- tracking & history ---------- */
+        function track(id, msg = '') {
+            id = id.trim();
+            const o = orders.find(x => x.id === id);
+            if (!o) { $('#t-out').innerHTML = id ? `<p class="note">No order found with ID ${esc(id)}. Check your confirmation.</p>` : ''; return }
+            $('#t-out').innerHTML = `<div class="box">${msg ? `<p><b>${esc(msg)}</b></p>` : ''}
+<b>Order ${o.id}</b> · ${o.type === 'custom' ? 'Custom request' : rupee(o.total) + ' · ' + o.pay}
+<div class="bar"><div style="width:${o.status / 4 * 100}%"></div></div>
+<ol class="steps">${STEPS.map((s, i) => `<li class="${i <= o.status ? 'done' : ''}">${s}${o.dates[i] ? ` — ${o.dates[i]}` : ''}</li>`).join('')}</ol></div>`;
+        }
+        function openTrack(id) { go('track'); $('#t-id').value = id; track(id) }
+        function renderHistory() {
+            const mine = orders.filter(o => o.owner === user.email);
+            $('#hist').innerHTML = mine.length ? mine.map(o => `<div class="box"><b>${o.id}</b> · ${esc(o.dates[0])}<br>
+${o.type === 'custom' ? 'Custom request: ' + esc(o.design.slice(0, 90)) : o.items.map(i => `${i.i} ${esc(i.n)} × ${i.q}`).join(', ')}<br>
+${o.type === 'custom' ? '' : 'Total ' + rupee(o.total) + ' · '}Status: <b>${STEPS[o.status]}</b>
+<button class="btn sm" onclick="openTrack('${o.id}')">Track Order</button></div>`).join('') : '<p>No orders yet. Your purchases will appear here.</p>';
+        }
+
+        /* ---------- custom made ---------- */
+        function chatAdd(box, input) {
+            const v = $('#' + input).value.trim(); if (!v) return;
+            chats[box].push(v);
+            $('#' + box).insertAdjacentHTML('beforeend', `<span class="msg">${esc(v)}</span>`);
+            $('#' + input).value = ''; $('#' + box).scrollTop = 1e6;
+        }
+        function sendCustom() {
+            if (!user) { go('auth'); return toast('Please sign in to send a request') }
+            if (!chats.c1.length || !chats.c2.length) return toast('Describe your design and choose materials first');
+            const id = 'CR' + Date.now().toString().slice(-8);
+            orders.unshift({
+                id, type: 'custom', owner: user.email, name: user.name, phone: user.phone, email: user.email,
+                address: $('#cust-addr').value.trim() || 'Not given', design: chats.c1.join(' '), materials: chats.c2.join(' '),
+                image: $('#cimg').files[0]?.name || '', items: [], total: 0, pay: 'To be quoted', status: 0, dates: { 0: new Date().toLocaleString('en-IN') }
+            });
+            save();
+            chats.c1 = []; chats.c2 = []; $('#c1').innerHTML = ''; $('#c2').innerHTML = '';
+            $('#cmsg').textContent = 'Request ' + id + ' sent! We will contact you with a quote. Track it under Shop History.';
+        }
+
+        /* ---------- creativity ---------- */
+        function renderGallery() {
+            $('#gal').innerHTML = creative.map((c, i) => `<div class="card">${c.img ? `<img src="${c.img}" alt="${esc(c.t)}" style="width:100%;max-height:160px;object-fit:cover;border-radius:8px">` : `<div class="ic">${c.i}</div>`}<b>${esc(c.t)}</b><div class="tag">${esc(c.k)}</div><p>${esc(c.d)}</p><button class="btn sm" onclick="like(${i})">♥ ${c.l}</button></div>`).join('');
+        }
+        function like(i) { if (!creative[i]) return; creative[i].l++; save(); renderGallery() }
+        function shareCreation() {
+            if (!user) { go('auth'); return toast('Please sign in to share your creation') }
+            const t = $('#cr-t').value.trim(); if (!t) return toast('Add a title');
+            const f = $('#cr-f').files[0];
+            if (f && f.size > 500000) toast('Photo is over 500 KB, so it is shared without the image');
+            const add = img => {
+                creative.unshift({ t, d: $('#cr-d').value.trim(), k: $('#cr-k').value, i: '🎨', l: 0, img });
+                save();['#cr-t', '#cr-d', '#cr-f'].forEach(s => $(s).value = '');
+                $('#crmsg').textContent = 'Thanks! Your creation is in the gallery.'; renderGallery();
+            };
+            if (f && f.size <= 500000) { const r = new FileReader(); r.onload = () => add(r.result); r.readAsDataURL(f) }
+            else add('');
+        }
+
+        /* ---------- help ---------- */
+        function sendHelp() {
+            const n = $('#h-name').value.trim(), o = $('#h-order').value.trim(), t = $('#h-type').value, m = $('#h-msg').value.trim();
+            if (!n || !m) return toast('Enter your name and describe the problem');
+            location.href = 'mailto:' + CFG.help + '?subject=' + encodeURIComponent('Help: ' + t + (o ? ' (' + o + ')' : '')) + '&body=' + encodeURIComponent('Name: ' + n + '\nOrder ID: ' + o + '\n\n' + m);
+            $('#hmsg').textContent = 'Your email app should open with this message.';
+        }
+
+        /* ---------- accounts ---------- */
+        function authTab(t) { ['in', 'up', 'fp'].forEach(x => { $('#f-' + x).classList.toggle('hidden', x !== t); $('#tab-' + x).classList.toggle('on', x === t) }) }
+        function login(eId, pId) {
+            const v = $('#' + eId).value.trim().toLowerCase(), pw = $('#' + pId).value;
+            const u = Object.values(users).find(x => (x.email === v || x.name.toLowerCase() === v) && x.pass === pw);
+            if (!u) return toast('Email/username or password is incorrect');
+            user = { email: u.email, name: u.name, phone: u.phone, role: 'customer' };
+            const next = after || 'home'; after = null; save(); go(next); toast('Welcome, ' + u.name);
+        }
+        function signup() {
+            const name = $('#s-name').value.trim(), email = $('#s-email').value.trim().toLowerCase(), phone = $('#s-phone').value.trim(), pw = $('#s-pass').value;
+            if (!name || !/^\S+@\S+\.\S+$/.test(email) || !phone || pw.length < 6) return toast('Fill every field. Password needs 6+ characters');
+            if (pw !== $('#s-pass2').value) return toast('Passwords do not match');
+            if (users[email]) return toast('An account with this email already exists');
+            users[email] = { email, name, phone, pass: pw };
+            user = { email, name, phone, role: 'customer' };
+            const next = after || 'home'; after = null; save(); go(next); toast('Account created');
+        }
+        function resetPw() {
+            const e = $('#fp-email').value.trim();
+            $('#fpmsg').textContent = e ? 'Demo: a reset link would be sent to ' + e + '.' : 'Enter your email first.';
+        }
+        function adminLogin() {
+            const e = $('#a-email').value.trim().toLowerCase(), p = $('#a-pass').value;
+            if (e !== CFG.admin.email.toLowerCase() || p !== CFG.admin.pass) { $('#amsg').textContent = 'Wrong admin Gmail or password.'; return }
+            user = { email: e, name: 'Admin', role: 'admin' }; save(); go('admin');
+        }
+
+        /* ---------- admin ---------- */
+        function adminTab(t) {
+            admTab = t;
+            $('#at-reg').classList.toggle('on', t === 'regular');
+            $('#at-custom').classList.toggle('on', t === 'custom');
+            renderAdmin();
+        }
+        function renderAdmin() {
+            const L = orders.filter(o => o.type === admTab);
+            $('#adm-list').innerHTML = L.length ? L.map(o => `<div class="box"><b>${o.id}</b> · ${esc(o.dates[0])}
+<p class="note" style="margin:6px 0"><b>Customer details (admin only)</b></p>
+Name: ${esc(o.name)}<br>Phone: ${esc(o.phone)}<br>Email: ${esc(o.email)}<br>Address: ${esc(o.address)}
+<hr>
+${o.type === 'custom' ? `Design: ${esc(o.design)}<br>Materials: ${esc(o.materials)}<br>Image: ${esc(o.image || 'none')}`
+                    : o.items.map(i => `${i.i} ${esc(i.n)} × ${i.q}`).join('<br>') + `<br>Total ${rupee(o.total)}`}<br>
+Payment: ${esc(o.pay)}<br>
+Status: <select onchange="setStatus('${o.id}',this.value)">${STEPS.map((s, i) => `<option value="${i}" ${i === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select>
+</div>`).join('') : '<p>No orders in this list yet.</p>';
+        }
+        function setStatus(id, v) {
+            const o = orders.find(x => x.id === id);
+            if (!o) return;
+            const idx = Number(v);
+            o.status = idx;
+            if (!o.dates[idx]) o.dates[idx] = new Date().toLocaleString('en-IN');
+            save(); renderAdmin(); toast('Status updated: ' + STEPS[idx]);
+        }
+
+        /* ---------- 3D demo ---------- */
+        function view3d(id) {
+            const p = prod(id);
+            $('#m-icon').textContent = p.icon;
+            $('#m-text').textContent = p.name + ': 3D preview (demo). Connect a 3D viewer such as model-viewer for real models.';
+            $('#modal').classList.remove('hidden');
+        }
+
+        /* ---------- start ---------- */
+        $('#ph').textContent = CFG.phones.join(' / ');
+        $('#fphone').textContent = CFG.phones[0];
+        $('#mail').textContent = CFG.help; $('#mail').href = 'mailto:' + CFG.help;
+        $('#fmail').textContent = CFG.help;
+        renderHeader();
+        go('welcome');
+    </script>
+
+</body>
+
+</html>
